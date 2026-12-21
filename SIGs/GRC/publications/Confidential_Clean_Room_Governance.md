@@ -79,7 +79,7 @@ Encrypting each party's data is not enough to solve this problem. What matters i
 5. Validating contributions that cannot be inspected, including poisoned, malformed or probing inputs and Byzantine participants
 6. Controlling what released results reveal about individual contributions and individual records, including set membership, small groups and differencing across computations
 7. Releasing results only to authorized recipients, under the joint policy of the DPs whose data produced them
-8. Honouring withdrawal, revocation and erasure per DP across contributions, intermediate state and derived results
+8. Honoring withdrawal, revocation and erasure per DP across contributions, intermediate state and derived results
 9. Proving to DPs and Auditors what was computed, on whose data, under which agreement, and what was released to whom, without the evidence itself disclosing data
 10. Isolating concurrent collaborations hosted on the same service, and preventing linkage of results across collaborations in which the same parties participate
 11. Establishing that the Verifier and Key Release Authority on which every DP relies are themselves trustworthy and sufficiently available
@@ -120,7 +120,7 @@ Each force in the list below represents a set of factors that make the problem d
 
    Every released result is derived from every contribution, and results can reveal far more than their form suggests. An aggregate over a small group discloses individuals. An intersection, or even its cardinality, discloses membership. Two results differing by one record disclose that record, and a trained model can disclose membership in its training data **[14]**. Results that individually satisfy an output policy may, when combined over time, reconstruct what no single result revealed. The force is that the DP bears the disclosure risk while the RR or CA chooses what to ask, and that safe release depends on the *history* of what has been released, not only on the result at hand.
 
-7. **The result is derived jointly but must be received singly (Concern 7)**
+7. **The result is derived jointly but must be received individually (Concern 7)**
 
    A result is a function of every DP's data and the CA's computation, so each DP has a claim on who may receive it, for what purpose and under what onward conditions. Yet results must actually be delivered — to one recipient, to several or to all — and the operational pressure at the end of a computation is simply to hand the output to whoever asked for it. The force is that release of a jointly derived result requires multi-party authorization defined in advance, and a provenance chain that survives delivery.
 
@@ -134,7 +134,7 @@ Each force in the list below represents a set of factors that make the problem d
 
 10. **Collaborations share a platform, and participants share collaborations (Concern 10)**
 
-    A clean room service typically hosts many collaborations at once, and the same DP frequently participates in several, with different partners and different agreements. A party able to combine results across two collaborations may reconstruct what neither agreement permitted. Identifiers that are stable across collaborations make that combination trivial. Shared infrastructure additionally creates the noisy-neighbour availability exposure common to multi-tenant services. The force is that isolation must hold not only between tenants of the platform, but between the collaborations a single participant belongs to.
+    A clean room service typically hosts many collaborations at once, and the same DP frequently participates in several, with different partners and different agreements. A party able to combine results across two collaborations may reconstruct what neither agreement permitted. Identifiers that are stable across collaborations make that combination trivial. Shared infrastructure additionally creates the noisy-neighbor availability exposure common to multi-tenant services. The force is that isolation must hold not only between tenants of the platform, but between the collaborations a single participant belongs to.
 
 11. **Every participant relies on attestation, so everyone depends on its trustworthiness and availability (Concern 11)**
 
@@ -240,7 +240,7 @@ Each numbered solution below resolves the correspondingly numbered force.
     2. Contributions, intermediate state, join keys and output accounting state **MUST NOT** be shared across collaborations unless every DP of every affected collaboration permits it.
     3. Identifiers used for matching **MUST** be keyed or salted per collaboration, such that pseudonymous identifiers and released results from different collaborations cannot be joined outside an attested boundary.
     4. Where a DP participates in more than one collaboration, the risk of combining released results across collaborations **MUST** be addressed in each collaboration agreement.
-    5. Resource controls such as throttling and quotas **SHOULD [g]** be imposed per collaboration to limit noisy-neighbour effects on availability.
+    5. Resource controls such as throttling and quotas **SHOULD [g]** be imposed per collaboration to limit noisy-neighbor effects on availability.
 
 11. **Treat the Verifier and KRA as governed, plural dependencies, and fail closed (resolves Force 11)**
 
@@ -296,7 +296,7 @@ c. Many jurisdictions require tenants to securely bring their own keys and for k
 
 d. Formal privacy mechanisms provide the only quantifiable bound on what repeated or externally released results can reveal, but they impose an accuracy cost, require calibration to the use case, and are not meaningful for every result type — row-level matching under Solution 6.5, for example. Where results remain among participants and computations are one-shot, thresholds and suppression may be sufficient. An output policy and its enforcement, including disclosure accounting, are **MUST** requirements in every case.
 
-e. The correct behaviour of the output gate depends on the right code and policy being in place and is assumed to be verified. Periodic testing is the means by which participants satisfy themselves that thresholds, suppression and accounting actually execute as specified. It is strongly advised rather than mandated because appropriate test frequency and depth are collaboration-specific. Maintaining tamper-evident proof that policy was applied is a **MUST**.
+e. The correct behavior of the output gate depends on the right code and policy being in place and is assumed to be verified. Periodic testing is the means by which participants satisfy themselves that thresholds, suppression and accounting actually execute as specified. It is strongly advised rather than mandated because appropriate test frequency and depth are collaboration-specific. Maintaining tamper-evident proof that policy was applied is a **MUST**.
 
 f. Disclosing evidence records, collaboration agreements, contribution manifests, Evidence or Attestation Results may ease an attacker's job, and may disclose commercially sensitive information about what a participant holds or with whom it collaborates. Where a Verifier is operated by the CRO or a DP, the available mitigations vary considerably in cost and feasibility. These protections are best thought of as defence-in-depth, and the right choice depends on each DP's threat model. Integrity and tamper-evidence of those records, by contrast, are **MUST** requirements, since the audit function fails entirely without them.
 
@@ -325,7 +325,7 @@ g. A collaboration can decide on availability SLAs for the clean room and for th
 
 # References
 
-1. Expectations of Ecosystem Participants: [./Expectations of Ecosystem Participants](./Expectations_of_Ecosystem_Participants.md)
+1. Expectations of Ecosystem Participants: [./Expectations of Ecosystem Participants.md](./Expectations_of_Ecosystem_Participants.md)
 2. Key Words for Use in RFCs to Indicate Requirement Levels: [https://datatracker.ietf.org/doc/rfc2119/](https://datatracker.ietf.org/doc/rfc2119/)
 3. Remote Attestation Procedures (RATS) Architecture RFC: [https://datatracker.ietf.org/doc/rfc9334/](https://datatracker.ietf.org/doc/rfc9334/)
 4. Confidential Workload Governance Pattern: [./Confidential_Workload_Governance.md](./Confidential_Workload_Governance.md)
