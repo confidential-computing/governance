@@ -98,7 +98,7 @@ Each force in the list below represents a set of factors that make the problem d
 
 1. **Pooling is the point, and pooling means co-locating what cannot be disclosed (Concern 1)**
 
-   The value of a clean room is precisely that the computation sees the union of several parties' data. Each DP's confidentiality requirement is stated against every other party, including peer DPs who may be commercial competitors, the CA who wrote the computation, and the CRO who hosts it. The force is that utility rises with aggregation, while each contributor's requirement is that aggregation occurs without disclosure. The boundary must therefore admit data from parties who will not admit each other, and no actor outside the boundary may be able to attribute, isolate or extract any single contribution.
+   The value of a clean room is precisely that the computation sees the union of several parties' data. Each DP's confidentiality requirement is stated against every other party, including peer DPs who may be commercial competitors, the CA who wrote the computation, and the CRO who hosts it. The force is that utility rises with aggregation, while each contributor's requirement is that aggregation occurs without disclosure. The boundary must accept contributions from mutually distrustful parties who refuse to share plaintext with each other. No actor outside the boundary may be able to attribute, isolate or extract any single contribution.
 
 2. **The computation is the contract, but someone else writes it (Concern 2)**
 
@@ -122,7 +122,7 @@ Each force in the list below represents a set of factors that make the problem d
 
 7. **The result is derived jointly but must be received individually (Concern 7)**
 
-   A result is a function of every DP's data and the CA's computation, so each DP has a claim on who may receive it, for what purpose and under what onward conditions. Yet results must actually be delivered — to one recipient, to several or to all — and the operational pressure at the end of a computation is simply to hand the output to whoever asked for it. The force is that release of a jointly derived result requires multi-party authorization defined in advance, and a provenance chain that survives delivery.
+   A result is a function of every DP's data and the CA's computation, so each DP has a claim on who may receive it, for what purpose and under what onward conditions. Yet results must actually be delivered — to one recipient, to several or to all — and the operational pressure at the end of a computation is simply to hand the output to whoever asked for it. The force is that releasing a result derived from multiple parties’ data requires prior multi-party authorization, and that the result must continue to carry a verifiable record of its origin (computation, agreement, contributions, and approvals) even after it is delivered to the recipient.
 
 8. **Withdrawal meets derived state (Concern 8)**
 
