@@ -11,6 +11,10 @@ These documents are intended for compliance professionals, security architects, 
 - [Confidential Workload Governance](Confidential_Workload_Governance.md)
 - [Confidential Workload Upgrade Governance](Confidential_Workload_Upgrade_Governance.md)
 - [Verifier Governance](Verifier_Governance.md)
+- [Proxy and Gateway Governance](Proxy_and_Gateway_Governance.md)
+- [Confidential Inference Governance](Confidential_Inference_Governance.md)
+- [Confidential Clean Room Governance](Confidential_Clean_Room_Governance.md)
+- [Confidential Training Governance](Confidential_Training_Governance.md)
 
 ## References
 
