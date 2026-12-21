@@ -24,7 +24,7 @@ Where training data is contributed by more than one mutually distrustful party, 
 A training run concentrates, into a single long-running computation:
 
 1. Plaintext training data that the hosting party may not see
-2. Model assets that may be confidential to a different party again
+2. Model assets that may be confidential to a different party
 3. An execution environment operated by a party trusted with neither
 
 Unlike inference, the computation is not a short request. It runs for days or weeks, across many nodes and accelerators, with frequent persistence of intermediate state, and it produces an output artifact that durably encodes information derived from its training data.
@@ -40,7 +40,7 @@ The governance problem is to define the minimum and sufficient controls needed t
 | **Model/Result Owner (MRO)** | Owns the base model where one exists and owns or co-owns the output artifact. Controls the keys wrapping base weights, checkpoints and the output artifact. Concerned with model confidentiality, artifact integrity and authorized release. Trusts the attested job identity directly and the SP transitively and minimally. |
 | **Service Provider (SP)** | Operates the hosting infrastructure, accelerators, fabric and orchestration control plane, decomposed into System Operator, Service and Tenant roles where those are distinct. Expected to provide physical security, timely patching and platform operation. **Not** trusted with plaintext data, intermediate state or model assets, and **MUST NOT** be the sole gate for key release. |
 | **Verifier (V)** | Appraises Evidence produced by each participating node and issues Attestation Results. Governed per **[5]**. The DP and the MRO trust the Verifier Tenant directly; where the Verifier Service is operated by the SP, the residual exposure described in **[5]** applies. |
-| **Key Release Authority (KRA)** | Releases cryptographic keys used to wrap data, base-model, checkpoint and output-artifact keys, contingent on satisfactory Attestation Results and policy evaluation. May be instantiated separately per actor class. |
+| **Key Release Authority (KRA)** | Releases cryptographic keys used to wrap data, base-model, checkpoint and output-artifact keys, contingent on satisfactory Attestation Results and policy evaluation. **MAY** be instantiated separately per actor class. |
 | **Auditors** | Require evidence of what was trained, on what data, under what recipe and policy, without being granted access to the data itself. |
 
 In certain cases these roles can be combined. A single enterprise training on its own data may combine DP, TO and MRO; a model supplier fine-tuning on a customer's data separates DP from MRO. Each combination collapses a trust boundary and **MUST** be documented as such.
@@ -114,7 +114,7 @@ Each force in the list below represents a set of factors that make the problem d
 
    Checkpointing exists because losing a week of compute is unacceptable; it writes weights and optimizer state to durable storage repeatedly, often sharded across many files and retained for rollback. Gradient accumulation, activation checkpointing, offload to host memory or NVMe, and dataset caching and prefetch all exist to make the run affordable, and all create additional plaintext locations. Gradients and activations are data-derived; optimizer state and checkpoints are model-derived. The force is that the engineering practices that make long runs survivable and economical are precisely the practices that multiply the number of places where protected plaintext exists, and lengthen the time for which it exists.
 
-4. **Measurement needs fixity; training data has none (Concern 4)**
+4. **Attestation requires fixity (a stable, hashable input); training data has none (Concern 4)**
 
    A model image can be hashed and named in an appraisal policy. A training corpus cannot be treated the same way. It may be petabytes, streamed, continuously updated, sampled stochastically, mixed according to weights that change on a curriculum, transformed by preprocessing that determines what actually reaches the model, and assembled from sources whose licensing, consent basis and classification differ shard by shard. Web-scale corpora are additionally susceptible to practical poisoning **[12]**, and backdoors can be introduced through a small fraction of records **[13]**. The force is that the integrity and provenance of inputs must be made verifiable even though the inputs are mutable, enormous and heterogeneous, and that the party best placed to vouch for a shard is the DP whose plaintext nobody else may read.
 
@@ -311,7 +311,7 @@ g. The correct behavior of filtering, redaction, mixture, privacy accounting, re
 
 # References
 
-1. Expectations of Ecosystem Participants: [./Expectations of Ecosystem Participants](./Expectations_of_Ecosystem_Participants.md)
+1. Expectations of Ecosystem Participants: [./Expectations of Ecosystem Participants.md](./Expectations_of_Ecosystem_Participants.md)
 2. Key Words for Use in RFCs to Indicate Requirement Levels: [https://datatracker.ietf.org/doc/rfc2119/](https://datatracker.ietf.org/doc/rfc2119/)
 3. Remote Attestation Procedures (RATS) Architecture RFC: [https://datatracker.ietf.org/doc/rfc9334/](https://datatracker.ietf.org/doc/rfc9334/)
 4. Confidential Workload Governance Pattern: [./Confidential_Workload_Governance.md](./Confidential_Workload_Governance.md)
